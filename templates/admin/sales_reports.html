@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales and Reports</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #d3d3d3; /* Changed background color */
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Full-width header */
+        header {
+            width: 100%;
+            background-color: #0B1C2D;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 28px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            padding-top: 30px;
+            padding-bottom: 40px;
+        }
+
+        h2 {
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #1f3c88;
+            text-align: center;
+        }
+
+        .card {
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+        }
+
+        .card h5 {
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            margin: 0;
+            color: #fff;
+        }
+
+        .card-total { background: #4e73df; }
+        .card-orders { background: #1cc88a; }
+        .card-customers { background: #36b9cc; }
+        .card-conversion { background: #f6c23e; color: #333; }
+
+        canvas {
+            background: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .row.mt-4 {
+            margin-top: 30px;
+        }
+
+        .chart-title {
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>Book Haven</header>
+
+<div class="container my-4">
+    <h2>Sales</h2>
+
+    <!-- Stats Cards -->
+    <div class="row mt-4">
+        <div class="col-md-3">
+            <div class="card text-center p-3 mb-3 card-total">
+                <h5>Total Sales (k)</h5>
+                <h3>{{ total_sales }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-3 mb-3 card-orders">
+                <h5>Orders Today</h5>
+                <h3>{{ orders_today }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-3 mb-3 card-customers">
+                <h5>Active Customers</h5>
+                <h3>{{ active_customers }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-3 mb-3 card-conversion">
+                <h5>Conversion Rate (%)</h5>
+                <h3>{{ conversion_rate }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="chart-title">Daily Sales</div>
+            <canvas id="salesLineChart"></canvas>
+        </div>
+        <div class="col-md-6">
+            <div class="chart-title">Category-wise Sales</div>
+            <canvas id="categoryPieChart"></canvas>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="chart-title">Top 10 Selling Books</div>
+            <canvas id="topBooksBarChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Line Chart: Sales over Time
+    const lineCtx = document.getElementById('salesLineChart').getContext('2d');
+    new Chart(lineCtx, {
+        type: 'line',
+        data: {
+            labels: {{ line_labels_json | safe }},
+            datasets: [{
+                label: 'Daily Sales',
+                data: {{ line_sales_json | safe }},
+                backgroundColor: 'rgba(78, 115, 223, 0.2)',
+                borderColor: 'rgba(78, 115, 223, 1)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: { responsive: true, plugins: { legend: { display: false } } }
+    });
+
+    // Category Pie Chart
+    const pieCtx = document.getElementById('categoryPieChart').getContext('2d');
+    new Chart(pieCtx, {
+        type: 'pie',
+        data: {
+            labels: {{ cat_labels_json | safe }},
+            datasets: [{
+                data: {{ cat_sales_json | safe }},
+                backgroundColor: [
+                    '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0',
+                    '#9966FF', '#FF9F40', '#C9CBCF', '#8C564B'
+                ],
+                borderColor: '#fff',
+                borderWidth: 2
+            }]
+        },
+        options: { responsive: true }
+    });
+
+    // Top 10 Books Bar Chart
+    const barCtx = document.getElementById('topBooksBarChart').getContext('2d');
+    new Chart(barCtx, {
+        type: 'bar',
+        data: {
+            labels: {{ top_labels_json | safe }},
+            datasets: [{
+                label: 'Quantity Sold',
+                data: {{ top_sales_json | safe }},
+                backgroundColor: [
+                    '#4e73df', '#1cc88a', '#36b9cc', '#f6c23e',
+                    '#e74a3b', '#858796', '#fd7e14', '#20c997',
+                    '#6610f2', '#6f42c1'
+                ],
+                borderColor: '#fff',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+</script>
+
+</body>
+</html>

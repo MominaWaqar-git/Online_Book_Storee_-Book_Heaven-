@@ -1,0 +1,65 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body full height */
+html, body {
+    height: 100%;
+}
+
+/* Header */
+.header {
+    width: 100%;
+    height: 70px;
+    background-color: #0B1C2D;
+    color: white;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 30px;
+}
+
+/* Admin button */
+.admin-btn {
+    margin-left: auto;
+    padding: 8px 15px;
+    background-color: #317e4a;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* Footer */
+.footer {
+    width: 100%;
+    height: 50px;
+    background-color: #0B1C2D;
+    color: white;
+    text-align: center;
+    line-height: 50px;
+}
+
+/* Welcome section fills remaining space */
+.welcome {
+    width: 100%;
+    height: calc(100vh - 120px); /* 100vh minus header + footer */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Centered text */
+.welcome-text h1 {
+    color: white;
+    font-size: 50px;
+    text-shadow: 2px 2px 4px black;
+    text-align: center;
+}
+
+

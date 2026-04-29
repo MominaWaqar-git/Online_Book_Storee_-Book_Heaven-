@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Online Book Store</title>
+    <style>
+        /* Full screen setup */
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #d3d3d3; 
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Area */
+        header {
+            width: 100%;
+            background-color: #0B1C2D;
+            color: #ffffff;
+            padding: 18px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* Main Content Area */
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* --- Balanced Size Login Card --- */
+        .login-card {
+            background-color: #0B1C2D;
+            padding: 45px 50px; /* Balanced spacing */
+            border-radius: 14px;
+            color: #ffffff;
+            width: 430px; /* Medium width - Perfect balance */
+            max-width: 90vw;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            box-sizing: border-box; 
+        }
+
+        .login-card h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: #bdc3c7;
+        }
+
+        /* Input fields */
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 13px 16px;
+            margin-bottom: 22px;
+            border-radius: 8px;
+            border: 1px solid #2c3e50;
+            background-color: #f9f9f9;
+            color: #333;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #22352dff;
+            box-shadow: 0 0 8px rgba(30, 136, 229, 0.4);
+        }
+
+        /* Login Button */
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            background-color: #317e4a;
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn-login:hover {
+            background-color: rgba(33, 110, 62, 0.47)
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 500px) {
+            .login-card {
+                padding: 35px 25px;
+                width: 92%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Book Haven</h1>
+</header>
+
+<div class="main-container">
+    <div class="login-card">
+        <h2>Admin Login</h2>
+        <form method="POST">
+            <div>
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Enter Username" required>
+            </div>
+            
+            <div>
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter Password" required>
+            </div>
+            
+            <button type="submit" class="btn-login">LOGIN</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

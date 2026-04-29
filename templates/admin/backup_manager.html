@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Backup Manager</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background-color: #d3d3d3; /* Light gray background */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Header */
+        header {
+            width: 100%;
+            background-color: #0B1C2D;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 28px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        /* Form */
+        .backup-form {
+            width: 650px;
+            padding: 45px;
+            background-color:#0B1C2D; 
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.6);
+        }
+
+        .backup-form h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        label {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border-radius: 6px;
+            border: none;
+            font-size: 15px;
+        }
+
+        /* Buttons styling */
+        button.btn-success,
+        button.btn-primary {
+            background-color: #317e4a; /* Green color */
+            color: white;
+            font-weight: bold;
+            border: none;       /* Remove default border */
+            outline: none;      /* Remove focus outline */
+            transition: 0.3s;
+        }
+
+        button.btn-success:hover,
+        button.btn-primary:hover,
+        button.btn-success:focus,
+        button.btn-primary:focus,
+        button.btn-success:active,
+        button.btn-primary:active {
+            background-color: #28a745; /* Bright green on hover/focus */
+            border: none;
+            outline: none;
+        }
+
+        a.btn-secondary {
+            text-align: center;
+        }
+
+        /* Flash messages */
+        .flash-message {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .flash-message .alert {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+   Book Haven
+</header>
+
+<form class="backup-form" method="POST">
+
+    <h2>Backup Manager</h2>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-message">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <label>Table Name (MySQL)</label>
+    <label>Table / Collection Name</label>
+    <select name="table_name" class="form-control" required>
+    <option value="">-- Select Table --</option>
+        <option value="books">Books</option>
+        <option value="orders">Orders</option>
+    </select>
+
+    <button type="submit" name="action" value="mongo_to_sql" class="btn btn-success mt-3">
+        Backup MongoDB → MySQL
+    </button>
+
+    <button type="submit" name="action" value="sql_to_mongo" class="btn btn-primary mt-2">
+        Backup MySQL → MongoDB
+    </button>
+
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary w-100 mt-3">
+        Back to Dashboard
+    </a>
+
+</form>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

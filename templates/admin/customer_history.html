@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* 1. Base cleanup taake layout disturb na ho */
+    header:not(.main-header), .navbar {
+        display: none !important;
+    }
+
+    .content-container {
+        max-width: 1100px;
+        margin: 40px auto; /* Header se thora niche space */
+        padding: 0 20px;
+    }
+
+    /* Heading aur Button Alignment */
+    .header-flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .table-box {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        border: none;
+    }
+
+    /* DARK GRAY HEADER ROW - FIX APPLIED HERE */
+    .table thead tr {
+        background-color: #333333 !important; /* Yahan white hatakar dark grey kar diya */
+        color: white !important;
+    }
+
+    .table thead th {
+        background-color: #333333 !important; /* Individual cell override */
+        color: white !important;
+        padding: 18px 15px;
+        border: none !important;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .table td {
+        padding: 15px;
+        vertical-align: middle;
+        border-bottom: 1px solid #eee;
+    }
+
+    /* LIGHT GRAY BUTTON - HIGH VISIBILITY */
+    .btn-dashboard {
+        background-color: #d1d8e0 !important; /* Light Gray */
+        color: #000 !important;             /* Black text */
+        padding: 8px 20px;
+        border-radius: 6px;
+        text-decoration: none !important;
+        font-weight: bold;
+        font-size: 14px;
+        border: 1px solid #a5b1be;
+        transition: 0.3s;
+        display: inline-block;
+    }
+
+    .btn-dashboard:hover {
+        background-color: #ffffff !important;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+</style>
+
+<div class="content-container">
+    <div class="header-flex">
+        <h2 style="font-weight: bold; color: #222; margin: 0;">Customer Purchase History</h2>
+        <a href="{{ url_for('dashboard') }}" class="btn-dashboard">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <div class="table-box">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Customer Name</th>
+                        <th>Books Purchased</th>
+                        <th>Total Amount</th>
+                        <th class="text-center">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in history %}
+                    <tr>
+                        <td class="ps-4 fw-bold">{{ record.customer_name }}</td>
+                        <td>{{ record.book_title }}</td>
+                        <td>Rs. {{ record.price }}</td>
+                        <td class="text-center">
+                            {% if record.status == 'Paid' %}
+                                <span class="badge bg-success" style="padding: 7px 16px; border-radius: 50px;">Paid</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark" style="padding: 7px 16px; border-radius: 50px;">Pending</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center py-5 text-muted">No records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

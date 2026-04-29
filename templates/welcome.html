@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bookstore Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .welcome-text h1 {
+         font-size: 55px;
+         font-weight: bolder;
+         margin-bottom: 10px;
+         color: #f5f5f5;
+         font-style: italic;
+
+        }
+
+        .welcome-text .tagline {
+            font-size: 30px;
+            font-style: italic;
+            font-weight: bold;
+            color: #f5f5f5;
+            letter-spacing: 1px;
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <a href="{{ url_for('admin_login') }}">
+        <button class="admin-btn">Admin</button>
+        <a href="{{ url_for('home') }}">
+        <button class="admin-btn">Customer</button>
+        </a>
+    </header>
+
+    <!-- Welcome section -->
+    <div class="welcome" style="background-image: url('{{ url_for('static', filename='welcome-books.jpg') }}');">
+       <div class="welcome-text">
+        <h1>Welcome to Book Heaven</h1>
+        <p class="tagline">
+            Where stories come alive and every book finds its reader
+        </p>
+    </div>
+
+    </div>
+    
+
+    <!-- Footer -->
+    <footer class="footer">
+        &copy; 2025 Bookstore Management
+    </footer>
+
+</body>
+</html>

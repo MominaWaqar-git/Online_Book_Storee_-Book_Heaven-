@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Book Store</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #d3d3d3;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #0B1C2D;
+            position: relative;
+        }
+
+        .navbar-brand {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+
+        /* SLIDER */
+        .slider-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            max-width: 900px;
+            margin: auto;
+            position: relative;
+        }
+
+        .slider-img {
+            height: 340px;
+            object-fit: contain;
+            background: #fff;
+            padding: 20px;
+        }
+
+        .slider-caption {
+            background: #1E2A38;
+            color: white;
+            text-align: center;
+            padding: 12px;
+        }
+
+        /* CAROUSEL ARROWS */
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 45px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .carousel-control-prev { left: 10px; }
+        .carousel-control-next { right: 10px; }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: rgba(0,0,0,0.6);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            background-size: 60% 60%;
+        }
+
+        /* BOOK CARDS */
+        .book-card {
+            transition: 0.3s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .book-card img {
+            height: 300px;
+            object-fit: contain;
+            background-color: #fff;
+            padding: 10px;
+        }
+
+        /* BUTTON */
+        .btn-theme {
+            background: #1E2A38;
+            color: white;
+        }
+
+        .btn-theme:hover {
+            background: #16202b;
+            color: white;
+        }
+
+        .search-bar {
+            width: 280px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+
+        <!-- CENTER TITLE -->
+        <a class="navbar-brand fw-bold" href="{{ url_for('home') }}">
+           Book Haven
+        </a>
+
+        <!-- TOGGLER -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- RIGHT SIDE -->
+        <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+
+            <!-- SEARCH -->
+            <form class="d-flex me-3">
+                <input class="form-control search-bar"
+                       type="search"
+                       id="searchInput"
+                       placeholder="Search by title, author, category">
+            </form>
+
+            <!-- NAV LINKS -->
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('order_confirmation') }}">Order Confirmation</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-danger fw-bold" href="{{ url_for('exit_app') }}">Exit</a>
+                </li>
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+<!-- ================= CONTENT ================= -->
+<div class="container mt-4">
+
+    <h3 class="mb-3">🔥 Top Sellers</h3>
+
+    <div id="topSellersCarousel" class="carousel slide mb-5" data-bs-ride="carousel" data-bs-interval="5000">
+        <div class="carousel-inner">
+            {% for book in  top_sellers %}
+            <div class="carousel-item {% if loop.first %}active{% endif %}">
+                <div class="slider-card">
+                    <a href="{{ url_for('book_details', book_id=book._id) }}">
+                        <img src="{{ url_for('static', filename='uploads/books/' + book.image) }}"
+                             class="d-block w-100 slider-img">
+                    </a>
+                    <div class="slider-caption">
+                        <h5>{{ book.title }}</h5>
+                        <p>by {{ book.author }}</p>
+                        <strong>${{ book.price }}</strong>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <button class="carousel-control-prev" type="button"
+                data-bs-target="#topSellersCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button"
+                data-bs-target="#topSellersCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <h3 class="mb-4">📘 All Books</h3>
+
+    <div id="booksContainer" class="row">
+        {% for book in books %}
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+            <div class="card book-card h-100">
+                <img src="{{ url_for('static', filename='uploads/books/' + book.image) }}" class="card-img-top">
+                <div class="card-body d-flex flex-column">
+                    <h5>{{ book.title }}</h5>
+                    <p class="text-muted mb-1">{{ book.author }}</p>
+                    <p class="fw-bold mb-3">${{ book.price }}</p>
+                    <a href="{{ url_for('book_details', book_id=book._id) }}"
+                       class="btn btn-theme mt-auto">
+                        View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <p id="noBooksMsg" class="text-center fw-bold text-danger" style="display:none;">
+        No books found.
+    </p>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- LIVE SEARCH -->
+<script>
+const searchInput = document.getElementById('searchInput');
+const booksContainer = document.getElementById('booksContainer');
+const noBooksMsg = document.getElementById('noBooksMsg');
+
+searchInput.addEventListener('input', async () => {
+    const query = searchInput.value.trim();
+    const res = await fetch(`/api/search-books?q=${encodeURIComponent(query)}`);
+    const books = await res.json();
+
+    booksContainer.innerHTML = '';
+
+    if (books.length === 0) {
+        noBooksMsg.style.display = 'block';
+        return;
+    } else {
+        noBooksMsg.style.display = 'none';
+    }
+
+    books.forEach(book => {
+        const col = document.createElement('div');
+        col.className = 'col-lg-3 col-md-4 col-sm-6 mb-4';
+        col.innerHTML = `
+            <div class="card book-card h-100">
+                <img src="/static/uploads/books/${book.image}" class="card-img-top">
+                <div class="card-body d-flex flex-column">
+                    <h5>${book.title}</h5>
+                    <p class="text-muted mb-1">${book.author}</p>
+                    <p class="fw-bold mb-3">$${book.price}</p>
+                    <a href="/book/${book._id}" class="btn btn-theme mt-auto">View Details</a>
+                </div>
+            </div>
+        `;
+        booksContainer.appendChild(col);
+    });
+});
+</script>
+
+</body>
+</html>

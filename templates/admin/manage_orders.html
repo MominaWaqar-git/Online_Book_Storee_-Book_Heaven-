@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Orders</title>
+    <style>
+        body {
+            background-color: #d3d3d3; /* Page background */
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header */
+        header {
+            background-color: #0B1C2D;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 28px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        /* Back button */
+        .btn-back { 
+            display: inline-block; 
+            margin: 20px 0; 
+            padding: 10px 20px; 
+            background: gray; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 5px; 
+            text-align: center;
+            float: right; /* Align to right */
+            transition: background 0.3s;
+        }
+
+        .btn-back:hover {
+            background: darkgray;
+            color: white;
+        }
+
+        /* Table */
+        .order-table { 
+            width: 90%; 
+            margin: 20px auto; 
+            border-collapse: collapse; 
+            background: white; 
+        }
+
+        .order-table th, .order-table td { 
+            border: 1px solid #ddd; 
+            padding: 12px; 
+            text-align: left; 
+        }
+
+        .order-table th { 
+            background-color: rgba(0,0,0,0.85); 
+            color: white; 
+        }
+
+        .status-pending { 
+            color: orange; 
+            font-weight: bold; 
+        }
+
+        button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            background-color: #28a745; /* Green button */
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45c768;
+        }
+
+        /* Clear floats */
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+
+        .btn-ship {
+    background-color: #28a745;
+    color: white !important;
+    padding: 6px 14px;
+    border-radius: 5px;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.btn-ship:hover {
+    background-color: #218838;
+    color: white;
+}
+
+    </style>
+</head>
+<body>
+
+<header>Book Haven</header>
+
+<div class="clearfix" style="width: 90%; margin: 0 auto;">
+    <a href="{{ url_for('dashboard') }}" class="btn-back">
+        Back to Dashboard
+    </a>
+</div>
+
+<table class="order-table">
+    <thead>
+        <tr>
+            <th>Customer Name</th>
+            <th>Book Title</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.customer_name }}</td>
+            <td>{{ order.book_title }}</td>
+            <td>${{ order.price }}</td>
+            <td><span class="status-pending">{{ order.status }}</span></td>
+            <td>
+                <a href="{{ url_for('mark_shipped', order_id=order._id) }}" class="btn-ship">
+                    Mark_Shipped
+                </a>
+        </td>
+
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5" style="text-align: center;">No orders found at the moment.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+</body>
+</html>

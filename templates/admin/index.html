@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #d3d3d3;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Top header */
+        header {
+            background-color: #0B1C2D;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: #1E2A38;
+            height: 100vh;
+            position: fixed;
+            padding-top: 20px;
+        }
+
+        .sidebar h4 {
+            color: white;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #adb5bd;
+            padding: 12px 20px;
+            margin: 5px 15px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            background-color: #317e4a;
+            color: white;
+        }
+
+        .logout-btn {
+            background-color: #c03b3b;
+            color: white !important;
+            margin-top: 30px !important;
+            text-align: center;
+        }
+
+        /* Main content adjustment */
+        .main-content {
+            margin-left: 16.66%; /* Matching col-md-2 width */
+            padding: 40px;
+        }
+
+        /* --- STAT CARDS STYLING --- */
+        .stat-card {
+            border-radius: 10px;
+            padding: 20px;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .card-categories { background-color: #6e889eff; } /* Blue */
+        .card-products { background-color: #6e889eff; }   /* Green */
+        .card-sales { background-color: #6e889eff; }      /* Teal/Cyan */
+
+        .stat-card h5 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            opacity: 0.9;
+        }
+
+        .stat-card h2 {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { position: relative; height: auto; width: 100%; }
+            .main-content { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    Book Haven
+</header>
+
+<div class="container-fluid">
+    <div class="row">
+        <nav class="col-md-2 sidebar">
+            <h4>ADMIN DASHBOARD</h4>
+            <a href="{{ url_for('add_book') }}">Add Books</a>
+            <a href="{{ url_for('view_books') }}">View Books</a>
+            <a href="{{ url_for('manage_orders') }}">Orders</a>
+            <a href="{{ url_for('customer_history') }}">Customers</a>
+            <a href="{{ url_for('backup_manager') }}">Backup</a>
+            <a href="{{ url_for('sales_reports') }}">Reports</a>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Sign Out</a>
+        </nav>
+
+        <main class="col-md-10 main-content">
+            <h3 class="mb-4">Welcome, Admin</h3>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="stat-card card-categories">
+                        <h5>Total Categories</h5>
+                        <h2>{{ total_categories }}</h2> </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="stat-card card-products">
+                        <h5>Total Products</h5>
+                        <h2>{{ total_products }}</h2> </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="stat-card card-sales">
+                        <h5>Total Sales</h5>
+                        <h2>${{ total_sales }}</h2> </div>
+                </div>
+            </div>
+
+            </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

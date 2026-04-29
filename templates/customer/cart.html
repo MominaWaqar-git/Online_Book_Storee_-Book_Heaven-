@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .cart-container { 
+        margin-top: 50px; 
+        background: #fff; 
+        padding: 30px; 
+        border-radius: 15px; 
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+    }
+    .cart-img { 
+        width: 70px; 
+        height: 90px; 
+        object-fit: cover; 
+        border-radius: 5px; 
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+    }
+    .total-card { 
+        background: #f8f9fa; 
+        border-radius: 10px; 
+        padding: 20px; 
+        margin-top: 30px; 
+        border: 1px solid #eee; 
+    }
+    .btn-group-cart {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+    .btn-cart-update {
+        flex: 1;
+        min-width: 150px;
+    }
+    .btn-cart-continue {
+        flex: 1;
+        min-width: 150px;
+    }
+</style>
+
+<div class="container cart-container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-shopping-basket text-primary me-2"></i> Your Shopping Cart</h2>
+        <span class="badge bg-primary rounded-pill px-3 py-2">{{ books|length }} Items</span>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if books %}
+    <form method="POST" action="{{ url_for('update_cart') }}">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Product</th>
+                        <th>Details</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for book in books %}
+                    <tr>
+                        <td>
+                            <img src="{{ url_for('static', filename='uploads/books/' + book.image) }}" class="cart-img">
+                        </td>
+                        <td>
+                            <h6 class="mb-0">{{ book.title }}</h6>
+                            <small class="text-muted">{{ book.author }}</small>
+                        </td>
+                        <td class="fw-bold text-success">RS {{ book.price }}</td>
+                        <td>
+                            <input type="number" name="{{ book._id }}" value="{{ book.quantity_in_cart }}" min="1" class="form-control" style="width:70px;">
+                        </td>
+                        <td class="text-center">
+                            <a href="{{ url_for('remove_from_cart', book_id=book._id) }}" class="btn btn-outline-danger btn-sm">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Buttons -->
+        <div class="btn-group-cart">
+            <button type="submit" class="btn btn-primary btn-cart-update btn-lg shadow-sm">
+                <i class="fas fa-sync-alt me-2"></i> Update Cart
+            </button>
+            <a href="{{ url_for('home') }}" class="btn btn-secondary btn-cart-continue btn-lg shadow-sm">
+                <i class="fas fa-store me-2"></i> Continue Shopping
+            </a>
+        </div>
+    </form>
+
+    <!-- Total Summary -->
+    <div class="row justify-content-end">
+        <div class="col-md-4">
+            <div class="total-card">
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Subtotal:</span>
+                    <span>RS {{ total }}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-3 fw-bold border-top pt-2">
+                    <span>Total Bill:</span>
+                    <span class="text-primary h5">RS {{ total }}</span>
+                </div>
+                <div class="d-grid">
+                    <a href="{{ url_for('place_order') }}" class="btn btn-success btn-lg shadow-sm">
+                        <i class="fas fa-credit-card me-2"></i> Checkout Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-cart-arrow-down fa-4x text-muted mb-3"></i>
+            <h4 class="text-muted">Your cart is feeling light!</h4>
+            <p>Add some amazing books to get started.</p>
+            <a href="{{ url_for('home') }}" class="btn btn-primary px-4">Back to Store</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

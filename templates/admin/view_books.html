@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Books</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #d3d3d3; /* Set background color */
+        }
+
+        header {
+            background-color: #0B1C2D;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 28px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .content {
+            background: #0B1C2D;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 20px;
+            color: white;
+        }
+
+        table {
+
+            background: white;
+            color: black;
+        }
+
+        img.book-img {
+            width: 80px;
+            height: 100px;
+            object-fit: cover;
+        }
+
+        td.description {
+            cursor: pointer;
+            color: #0B1C2D;
+        }
+
+        /* Gray Back Button */
+        .btn-back-small {
+            background-color: gray; /* Gray color */
+            color: white;           /* Text color */
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        .btn-back-small:hover {
+            background-color: darkgray; /* Darker on hover */
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>Book Haven</header>
+
+<div class="container content">
+
+    <h2 class="text-center mb-4">Books List</h2>
+
+    <!-- FLASH MESSAGES -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- LIVE SEARCH -->
+    <input type="text" id="searchInput" class="form-control mb-3"
+           placeholder="Search by title, author or category">
+
+    <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Image</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>ISBN</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="booksTable">
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Back to Dashboard Button -->
+    <div class="text-center mt-3">
+      <a href="{{ url_for('dashboard') }}" class="btn-back-small">
+        Back to Dashboard
+      </a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const searchInput = document.getElementById("searchInput");
+const booksTable = document.getElementById("booksTable");
+
+function loadBooks(query = "") {
+    fetch(`/search-books?q=${query}`)
+        .then(res => res.json())
+        .then(data => {
+            booksTable.innerHTML = "";
+
+            if (data.length === 0 && query !== "") {
+                booksTable.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="text-danger fw-bold">
+                            No related books found
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            data.forEach(book => {
+                const shortDesc = book.description ? book.description.substring(0,40) + (book.description.length > 40 ? '...' : '') : 'No description';
+
+                booksTable.innerHTML += `
+                <tr>
+                    <td>
+                        <img src="/static/uploads/books/${book.image || 'default.png'}" class="book-img">
+                    </td>
+                    <td>${book.title}</td>
+                    <td>${book.author}</td>
+                    <td>${book.isbn}</td>
+                    <td>${book.category}</td>
+                    <td>${book.price}</td>
+                    <td>${book.quantity}</td>
+                    <td class="description" data-bs-toggle="modal" data-bs-target="#descModal${book._id}">
+                        ${shortDesc}
+                    </td>
+                    <td>
+                        <a href="/edit-book/${book._id}" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="/delete-book/${book._id}" class="btn btn-sm btn-danger"
+                           onclick="return confirm('Are you sure you want to delete this book?')">Delete</a>
+                    </td>
+                </tr>
+
+                <!-- Modal for full description -->
+                <div class="modal fade" id="descModal${book._id}" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content text-dark">
+                            <div class="modal-header">
+                                <h5 class="modal-title">${book.title}</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                ${book.description || 'No description'}
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                `;
+            });
+        });
+}
+
+// Initial load
+loadBooks();
+
+// LIVE typing
+searchInput.addEventListener("keyup", () => {
+    loadBooks(searchInput.value);
+});
+</script>
+
+</body>
+</html>
